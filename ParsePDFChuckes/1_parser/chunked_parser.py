@@ -87,6 +87,9 @@ def plan_chunks(ctx, strategy, size):
     if strategy == "pages":
         return [(s, min(n, s + size)) for s in range(0, n, size)]
     # sections: only cut before a page where a bookmark starts near the top
+    # REVIEW: 130 here and 140 in merge_chunks() both mean "near the top of the
+    # page" (PDF points). Pull them into one named constant (e.g. TOP_OF_PAGE_PT)
+    # so the planner and the boundary repair can't drift apart.
     clean_cuts = {it["page"] for it in ctx.outline.items if it["top"] < 130}
     chunks, start = [], 0
     while start < n:
@@ -157,6 +160,10 @@ def run_chunks(ctx, chunks, mode, out_dir, workers):
     _CTX = ctx
     jobs = [(i, c, mode, out_dir) for i, c in enumerate(chunks)]
     results = {}
+    # REVIEW: good choice to fork so workers share the prepared document instead
+    # of re-opening the 932-page PDF per chunk. Note that "fork" on macOS is
+    # officially unsafe once any thread exists in the parent (Python warns from
+    # 3.12). If chunks ever hang on a Mac, run with --workers 1 to confirm.
     try:
         fork = mp.get_context("fork")          # not available on Windows
     except ValueError:
@@ -185,6 +192,10 @@ def merge_chunks(results, chunks):
     """Concatenate chunk outputs in page order and repair chunk boundaries.
     (Tables cut at a boundary are re-joined later by X.assemble, which merges a
     table with the table continuing at the top of the next page.)"""
+    # REVIEW: nice design - repairs are counted and written to validation.json,
+    # so a boundary problem shows up as a number instead of silently changing text.
+    # The list re-join only handles <ul>; that's fine today (the parser never
+    # emits <ol>), but add <ol> here if extract_ame_guide.py starts producing it.
     blocks, repairs = [], collections.Counter()
     seen = set()
     for idx, (bl, _rep, _sec) in enumerate(results):
@@ -225,6 +236,11 @@ def merge_chunks(results, chunks):
 # ==========================================================================
 def source_pages(pdf_path, cache_dir):
     """Text of every page, read independently of the parser."""
+    # REVIEW (bug): this cache is keyed only by the output folder, not by the PDF.
+    # run_all.sh reuses "output/" by default, so for the monthly FAA update the new
+    # guide gets validated against the OLD guide's page text and the
+    # missing/duplicated percentages are meaningless. Store the PDF's size + mtime
+    # (or a hash) in the cache and ignore it when they don't match.
     cache = os.path.join(cache_dir, "_source_pages.json")
     if os.path.exists(cache):
         return json.load(open(cache))
@@ -270,6 +286,14 @@ def clean_source(pages):
 def validate(sections, src_pages):
     """Per-page word check: each page's words must be found in the sections
     that cover that page. Also counts words that appear more often than in the PDF."""
+    # REVIEW: two things about how precise this check is, worth saying in the docstring/report:
+    #  - `|=` is Counter *union* (max per word), not a sum. On a page split between
+    #    two sections, common words ("the", "and") get only the larger of the two
+    #    counts, so they can show up as "missing" when nothing was lost.
+    #  - The +-1 page window credits a page with its neighbours' words, so a
+    #    word dropped from page N is hidden if it also appears on page N+-1.
+    # The 3% flag threshold absorbs most of this, but a 0% result doesn't prove
+    # that every word was kept.
     by_page = collections.defaultdict(collections.Counter)
     total_out = collections.Counter()
     for s in sections:
@@ -328,6 +352,8 @@ def compare_to_baseline(sections, base):
         else:
             changed += 1
             worst.append((round(f1, 4), s["title"]))
+    # REVIEW (nit): the set is rebuilt for every section (O(n^2)); build it once above the loop.
+    # Also, omap/slug lookups assume slugs are unique - a repeated slug silently keeps the last one.
     extra = sum(1 for s in sections if s["slug"] not in {b["slug"] for b in base})
     return {"sections_identical": same, "sections_changed": changed,
             "sections_missing": missing_secs, "sections_extra": extra,

@@ -30,6 +30,11 @@ const guidanceFiles = Object.keys(guidanceModules)
   .map((path) => guidanceModules[path]);
 
 // Parsed AME Guide content replaces/extends the adapted records; NIH identity is keyed by id, so it is applied last.
+// REVIEW: the layering order here is right (parsed content, then NIH by id). Cost to keep in
+// mind: parsed_conditions.json (~1.2 MB) AND the normalized guidance files (~1.4 MB) are both
+// bundled, and adaptGuidanceFiles() runs on every page load just so 149 of its results can be
+// overwritten. Once the parsed data is trusted, build the final merged catalog in
+// build-parsed-conditions.ts and import only that.
 export const conditions: Condition[] = applyNihConditionMap(
   applyParsedConditions(
     adaptGuidanceFiles(guidanceFiles),

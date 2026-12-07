@@ -155,6 +155,8 @@ const clean = (s: string | null | undefined) => (s || '').replace(/\s+/g, ' ').t
 export function normName(s: string): string {
   return s
     .normalize('NFKD')
+    // REVIEW (nit): this class contains the literal combining marks U+0300–U+036F,
+    // which are invisible in most editors. Write it as /[̀-ͯ]/g so readers can see it.
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
     .replace(/\(\s*\d{1,2}\/\d{1,2}\/\d{2,4}\s*\)/g, ' ')
@@ -201,6 +203,13 @@ function escapeAttr(v: string): string {
 }
 
 /**
+ * REVIEW: this regex sanitizer is the only thing between PDF-derived HTML and
+ * ConditionDetail's dangerouslySetInnerHTML. That's acceptable while the input
+ * is our own parser output and the test covers it, but if notes ever come from
+ * anywhere less controlled, switch to DOMPurify (or sanitize-html) rather than
+ * extending these regexes. Also: an <a> that is never closed in the source stays
+ * open to the end of the notes; close any open links at the end.
+ *
  * Keep only allowlisted tags without attributes, except colspan/rowspan on
  * cells and absolute http(s) links (opened in a new tab). Everything else is
  * unwrapped (text kept); script/style blocks are removed entirely.
@@ -292,6 +301,10 @@ function findMatch(site: Condition, parsed: ParsedCondition[]): Omit<Match, 'sit
     ['alias', (p) => p.aliases.some((a) => normName(a) === siteNorm)],
   ];
 
+  // REVIEW: only the single best hit is returned. If two site conditions claim the
+  // same parsed condition, the loser in buildParsedConditions() goes straight to
+  // "site-only" even when it had a perfectly good second choice. Consider returning
+  // the ranked list and letting the claim step fall through to the next candidate.
   for (const [method, test] of strategies) {
     const hits = parsed.filter(test);
     if (!hits.length) continue;
@@ -362,6 +375,13 @@ function rowsToSubConditions(siteId: string, p: ParsedCondition, log: RowLog[]):
       prev.condition_html = join(prev.condition_html, r.condition_html, '\n');
       prev.evaluation_data = join(prev.evaluation_data, r.evaluation_data);
       prev.evaluation_data_html = join(prev.evaluation_data_html, r.evaluation_data_html, '\n');
+      // REVIEW (bug): build_site_data.py has already copied the previous row's
+      // disposition into a continuation row (disposition_shared_with_previous_row),
+      // so this join produces "DEFER Submit … DEFER Submit …". It's visible on the site
+      // today for hypoglycemia ("Single episode WITHOUT specific cause OR…") and
+      // head-injury-or-brain-injury ("Moderate BRAIN Injury…").
+      // Fix: add `disposition_shared_with_previous_row: boolean` to ParsedRow and skip
+      // these two joins when it's true (or when clean(r.disposition) === clean(prev.disposition)).
       prev.disposition = join(prev.disposition, r.disposition);
       prev.disposition_html = join(prev.disposition_html, r.disposition_html, '\n');
       for (const item of r.what_to_bring) if (!prev.what_to_bring.includes(item)) prev.what_to_bring.push(item);
@@ -390,6 +410,10 @@ function rowsToSubConditions(siteId: string, p: ParsedCondition, log: RowLog[]):
     names.set(name, n);
     if (n > 1) name = `${name} (${r.label ? `row ${r.label}` : `situation ${i + 1}`})`;
 
+    // REVIEW: unlabeled rows get ids from their position (r1, r2, …) after skipping.
+    // If a monthly guide update adds or drops one row, every later id shifts. That's
+    // fine as long as nothing stores sub-condition ids (URLs, saved selections,
+    // localStorage). If something does, derive the id from slugify(name) instead.
     const id = slugify(`${siteId}-${r.label ? r.label.toLowerCase() : `r${i + 1}`}`) || `${siteId}-${i}`;
     const disposition = dispositionFromDecisions(r.decisions);
     const dispositionText = clean(r.disposition);
@@ -414,6 +438,12 @@ function rowsToSubConditions(siteId: string, p: ParsedCondition, log: RowLog[]):
       summary: evaluation ? firstSentence(evaluation, 220) : '',
       certificationNote: dispositionText || NO_GUIDANCE,
       documents,
+      // REVIEW: when a row has a bring-list, the full evaluation text is dropped and
+      // only its first sentence survives (in `summary`, capped at 220 chars). Any
+      // evaluation wording that isn't a <li>/numbered item (e.g. "if X, then also…")
+      // never reaches the page. Check a few long rows; maybe keep the full text in a
+      // collapsible field. Also, every bring-list item is marked required: true,
+      // including FAA items worded "if applicable".
       ameReviewNotes: !documents.length && evaluation ? [evaluation] : [],
       medicationNotes: [],
       timeConstraints: [],
@@ -589,6 +619,11 @@ export function buildParsedConditions({ siteConditions, parsed, meta }: BuildInp
   }
 
   const matches = [...claimed.values()].sort((a, b) => a.site.id.localeCompare(b.site.id));
+  // REVIEW: low-confidence matches (alias 0.6, token-subset 0.7, contained 0.75) are
+  // only reported; they still replace the site condition's content. Because the
+  // monthly run is meant to be hands-off, a wrong fuzzy match would silently put the
+  // wrong FAA table under a condition. Consider applying them only when the pair is
+  // in a small reviewed allowlist (siteId -> parsedId) and leaving the rest unchanged.
   const lowConfidence = matches.filter((m) => m.confidence < LOW_CONFIDENCE);
   unmatchedSites.sort((a, b) => a.id.localeCompare(b.id));
   duplicates.sort((a, b) => a.siteId.localeCompare(b.siteId));

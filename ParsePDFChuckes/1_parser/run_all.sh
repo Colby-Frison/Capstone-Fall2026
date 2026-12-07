@@ -13,6 +13,10 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
 
 # 1) parse in section-aligned chunks of <= 50 pages, merge, validate page-by-page
+# REVIEW: $OUT is reused between runs and chunked_parser.py caches the PDF's page
+# text in $OUT/full_extraction/_source_pages.json. With a NEW guide PDF that stale
+# cache is used for validation (see source_pages()). Until that's fixed, delete
+# $OUT (or pass a fresh output_dir) before each monthly run.
 python3 "$HERE/chunked_parser.py" "$PDF" "$OUT/full_extraction" --chunks sections:50
 
 # 2) organise by condition for the website (?condition=<id>)

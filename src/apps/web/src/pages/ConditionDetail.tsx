@@ -435,6 +435,9 @@ export default function ConditionDetail({ conditionId, onNavigate }: Props) {
               <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.85rem', color: '#334155', lineHeight: 1.55 }}>
                 <div><strong>{condition.source}</strong></div>
                 <div style={{ color: '#6b7a99', marginTop: 2 }}>{condition.sourceSection}</div>
+                {/* REVIEW: faaSource.url is the guide's home page (FAA_URL in build_site_data.py), so the
+                    "pp. X–Y" in the link text doesn't take the user to those pages. Either link to the
+                    PDF with #page=X or reword the text so it doesn't look like a deep link. */}
                 {condition.faaSource && (
                   <div style={{ marginTop: 8 }}>
                     <a

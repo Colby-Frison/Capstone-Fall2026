@@ -222,6 +222,9 @@ def row_record(cells, header):
     else:  # unusual shape: keep everything
         cond_t, ev_t, dis_t = texts[0], " ".join(texts[1:-1]), texts[-1]
         cond_h, ev_h, dis_h = htmls[0], "\n".join(htmls[1:-1]), htmls[-1]
+    # REVIEW: this uses `\.\s*` but ROW_LETTER_RE below uses `\.\s` (space required).
+    # With `\s*`, text like "E.g., …" or "U.S. …" becomes label "E"/"U". No such row
+    # exists in today's data, but reusing ROW_LETTER_RE keeps the two consistent.
     m = re.match(r"^[-•\s]*([A-Z])\.\s*(.*)$", cond_t, re.S)       # "A. …" and "- A. …"
     label, cond_plain = (m.group(1), m.group(2)) if m else (None, cond_t)
     return OrderedDict([
@@ -339,6 +342,9 @@ def categorize(sections):
 def build_conditions(sections):
     cats = categorize(sections)
     conditions = OrderedDict()
+    # REVIEW: a module global set here and read in main() makes the function
+    # order-dependent and harder to test. Return category_intros alongside the
+    # other results instead.
     global category_intros
     category_intros = {}
     placed_rows = 0
@@ -441,6 +447,13 @@ def build_conditions(sections):
                 sg["end"] = sg["item_line"]
             name = sg["name"]
             cid = slugify(name)
+            # REVIEW: if two headings slugify to the same id (same name in two
+            # sections, or two long names identical in their first 90 chars, since
+            # slugify truncates), the second one is silently appended to the first
+            # record and keeps the first one's category/source. That also means the
+            # `dup_ids` check in main() can never fire, because `conditions` is a dict
+            # keyed by cid. Log it here when `rec` exists but came from a different
+            # section (rec["source"]["section"] != s["slug"]).
             rec = conditions.get(cid)
             if rec is None:
                 rec = OrderedDict([
@@ -469,6 +482,12 @@ def build_conditions(sections):
                     if i in sg["tables"]:
                         prev_row = None
                         for cells in t["rows"]:
+                            # REVIEW: this counts a row as "placed" before the empty /
+                            # repeated-header skip below, and every disposition table
+                            # always lands in some segment, so placed == total is almost
+                            # guaranteed. "rows placed 510/510" in the report doesn't show
+                            # that no row was lost. Count after rec["rows"].append(r), and
+                            # count skipped header rows separately.
                             placed_rows += 1
                             texts = tuple(clean(c["text"]).upper() for c in cells)
                             if not any(texts) or texts == DISPO:
@@ -482,6 +501,16 @@ def build_conditions(sections):
                             r["disposition_shared_with_previous_row"] = False
                             if not r["disposition"] and prev_row is not None and prev_row["disposition"]:
                                 # merged (row-spanning) disposition cell in the PDF
+                                # REVIEW (bug, together with parsedConditionsBuild.ts):
+                                # a row that is really the continuation of the previous
+                                # row after a page break also has an empty disposition,
+                                # so it gets a copy here. The TS step then joins it back
+                                # into the previous row and concatenates the two
+                                # dispositions, so the site shows the text TWICE.
+                                # Confirmed in the current data: hypoglycemia row 4 and
+                                # head-injury-or-brain-injury row 6. See the matching
+                                # REVIEW in rowsToSubConditions().
+
                                 r["decisions"] = list(prev_row["decisions"])
                                 r["disposition"] = prev_row["disposition"]
                                 r["disposition_html"] = prev_row["disposition_html"]
