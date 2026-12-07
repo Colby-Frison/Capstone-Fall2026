@@ -89,7 +89,7 @@ export default function ConditionDetail({ conditionId, onNavigate }: Props) {
             <span>›</span>
             <button onClick={() => onNavigate('conditions')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#3b7fc4', fontSize: '0.8rem', padding: 0, fontFamily: "'Inter', sans-serif" }}>Conditions</button>
             <span>›</span>
-            <button onClick={() => onNavigate('conditions')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#3b7fc4', fontSize: '0.8rem', padding: 0, fontFamily: "'Inter', sans-serif" }}>{condition.category}</button>
+            <button onClick={() => onNavigate('conditions', condition.category)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#3b7fc4', fontSize: '0.8rem', padding: 0, fontFamily: "'Inter', sans-serif" }}>{condition.category}</button>
             <span>›</span>
             <span style={{ color: '#1b2d4f', fontWeight: 500 }}>{condition.name}</span>
           </nav>
