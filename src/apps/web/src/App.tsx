@@ -10,6 +10,7 @@ import Browse from './pages/Browse';
 import HowItWorks from './pages/HowItWorks';
 import About from './pages/About';
 import Forms from './pages/Forms';
+import { resolveConditionId } from './data/conditions';
 
 type Page =
   | 'home'
@@ -46,7 +47,8 @@ const PAGE_ANALYTICS_PATH: Record<Page, string> = {
 function readNavFromLocation(): NavState {
   const params = new URLSearchParams(window.location.search);
   const condition = params.get('condition');
-  if (condition) return { page: 'condition-detail', id: condition };
+  // Old ids of removed/renamed pages redirect; the URL is rewritten on first render.
+  if (condition) return { page: 'condition-detail', id: resolveConditionId(condition) };
   if (params.get('page') === 'forms') return { page: 'forms' };
   return { page: 'home' };
 }

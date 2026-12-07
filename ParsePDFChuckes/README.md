@@ -27,6 +27,12 @@ Everything built from the FAA *Guide for Aviation Medical Examiners* PDF
 
 ## Re-run on a new guide
 
+For the monthly FAA update use `python src/scripts/capstone.py update-guide new.pdf`
+(or upload the PDF to `guide-updates/` on a new branch on GitHub); it wraps `run_all.sh` with PDF
+and version checks and a change summary. See
+[Updating the AME Guide](../Documentation/Updating_the_AME_Guide.md). To run the
+pipeline on its own:
+
 ```bash
 pip install -r 1_parser/requirements.txt          # pdfplumber, pypdf (+ pdftotext optional, for validation)
 ./1_parser/run_all.sh new_ame_guide.pdf output/

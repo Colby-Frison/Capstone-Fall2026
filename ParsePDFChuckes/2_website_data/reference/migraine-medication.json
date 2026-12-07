@@ -188,7 +188,7 @@
     ],
     [
      "",
-     "Medic ation Drug Class Post-dose observation",
+     "Medication Drug Class Post-dose observation",
      ""
     ],
     [
@@ -238,12 +238,7 @@
     ],
     [
      "",
-     "UNACCEPTABLE - Migraine Relief/Rescue Medication",
-     ""
-    ],
-    [
-     "",
-     "Use prohibited as a single agent or in any combination product.",
+     "UNACCEPTABLE - Migraine Relief/Rescue Medication Use prohibited as a single agent or in any combination product.",
      ""
     ],
     [
@@ -252,7 +247,7 @@
      ""
     ]
    ],
-   "html": "<table><tbody><tr><td></td><td><p><strong>CACI ACCEPTABLE - Migraine Relief/Rescue Medication </strong></p></td><td></td></tr><tr><td></td><td><p><strong> Medic ation Drug Class Post-dose observation</strong></p></td><td></td></tr><tr><td></td><td><p> Calcitonin Gene-Related Peptide (CGRP) Receptor Antagonist</p>\n<p>• rimegepant (Nurtec)</p>\n<p>• ubrogepant (Ubrelvy) 24 hours</p>\n<p>• zavegepant (Zavzpret)</p></td><td></td></tr><tr><td></td><td><p> Ergot Derivative</p>\n<p>• dihydroergotamine (Migranal) 48 hours</p>\n<p>• ergotamine + caffeine (Wigraine) 24 hours</p></td><td></td></tr><tr><td></td><td><p> Serotonin 5HT1 receptor agonist [Triptan]</p>\n<p>• almotriptan (Axert)</p>\n<p>• naratriptan (Amerge) 24 hours</p>\n<p>• rizatriptan (Maxalt)</p>\n<p>• SUMAtriptan (Imitrex) [all formulations]</p>\n<p>• ZOLMitriptan (Zomig)</p></td><td></td></tr><tr><td></td><td><p> Serotonin 5HT1 receptor agonist <strong>(longer half-life) </strong>[Triptan]</p>\n<p>• eletriptan (Relpax) 48 hours</p>\n<p>• frovatriptan (Frova)</p></td><td></td></tr><tr><td></td><td><p> Combinations</p>\n<p>• meloxicam + rizatriptan (Symbravo) 24 hours</p>\n<p>• sumatriptan + naproxen (Treximet)</p></td><td></td></tr><tr><td></td><td><p> Nausea and Vomiting (associated with migraine)</p>\n<p>• metoclopramide (Reglan) 36 hours</p>\n<p>• ondansetron (Zofran) 24 hours</p>\n<p>• promethazine (Phenergan) 96 hours</p></td><td></td></tr><tr><td></td><td><p><strong>SI CONDITIONAL - Migraine Relief/Rescue Medication </strong></p></td><td></td></tr><tr><td></td><td><p> 48 hours Serotonin 5-HT1F Receptor Agonist</p>\n<p>• lasmiditan (Reyvow)</p></td><td></td></tr><tr><td></td><td><p>• ketorolac (Toradol) - ALL routes of administration 36 hours <strong>Note:</strong> Used short-term, less than 5 days, for severe and/or intractable headaches. This medication is not intended to be used for mild symptoms.</p></td><td></td></tr><tr><td></td><td><p><strong>UNACCEPTABLE - Migraine Relief/Rescue Medication </strong></p></td><td></td></tr><tr><td></td><td><p>Use prohibited as a single agent or in any combination product.</p></td><td></td></tr><tr><td></td><td><p>ᴓ Acetaminophen + butalbital (Fioricet) ᴓ Aspirin + butalbital (Fiorinal) ᴓ ALL opioid analgesics ᴓ Acetaminophen + isomethptene + dichloralphenazone (Midrin)</p></td><td></td></tr></tbody></table>"
+   "html": "<table><tbody><tr><td></td><td><p><strong>CACI ACCEPTABLE - Migraine Relief/Rescue Medication </strong></p></td><td></td></tr><tr><td></td><td><p><strong>Medication Drug Class Post-dose observation</strong></p></td><td></td></tr><tr><td></td><td><p> Calcitonin Gene-Related Peptide (CGRP) Receptor Antagonist</p>\n<p>• rimegepant (Nurtec)</p>\n<p>• ubrogepant (Ubrelvy) 24 hours</p>\n<p>• zavegepant (Zavzpret)</p></td><td></td></tr><tr><td></td><td><p> Ergot Derivative</p>\n<p>• dihydroergotamine (Migranal) 48 hours</p>\n<p>• ergotamine + caffeine (Wigraine) 24 hours</p></td><td></td></tr><tr><td></td><td><p> Serotonin 5HT1 receptor agonist [Triptan]</p>\n<p>• almotriptan (Axert)</p>\n<p>• naratriptan (Amerge) 24 hours</p>\n<p>• rizatriptan (Maxalt)</p>\n<p>• SUMAtriptan (Imitrex) [all formulations]</p>\n<p>• ZOLMitriptan (Zomig)</p></td><td></td></tr><tr><td></td><td><p> Serotonin 5HT1 receptor agonist <strong>(longer half-life) </strong>[Triptan]</p>\n<p>• eletriptan (Relpax) 48 hours</p>\n<p>• frovatriptan (Frova)</p></td><td></td></tr><tr><td></td><td><p> Combinations</p>\n<p>• meloxicam + rizatriptan (Symbravo) 24 hours</p>\n<p>• sumatriptan + naproxen (Treximet)</p></td><td></td></tr><tr><td></td><td><p> Nausea and Vomiting (associated with migraine)</p>\n<p>• metoclopramide (Reglan) 36 hours</p>\n<p>• ondansetron (Zofran) 24 hours</p>\n<p>• promethazine (Phenergan) 96 hours</p></td><td></td></tr><tr><td></td><td><p><strong>SI CONDITIONAL - Migraine Relief/Rescue Medication </strong></p></td><td></td></tr><tr><td></td><td><p> 48 hours Serotonin 5-HT1F Receptor Agonist</p>\n<p>• lasmiditan (Reyvow)</p></td><td></td></tr><tr><td></td><td><p>• ketorolac (Toradol) - ALL routes of administration 36 hours <strong>Note:</strong> Used short-term, less than 5 days, for severe and/or intractable headaches. This medication is not intended to be used for mild symptoms.</p></td><td></td></tr><tr><td></td><td><p><strong>UNACCEPTABLE - Migraine Relief/Rescue Medication </strong></p>\n<p>Use prohibited as a single agent or in any combination product.</p></td><td></td></tr><tr><td></td><td><p>ᴓ Acetaminophen + butalbital (Fioricet) ᴓ Aspirin + butalbital (Fiorinal) ᴓ ALL opioid analgesics ᴓ Acetaminophen + isomethptene + dichloralphenazone (Midrin)</p></td><td></td></tr></tbody></table>"
   },
   {
    "type": "paragraph",

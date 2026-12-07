@@ -1,15 +1,13 @@
 # Validation report
 
-- Disposition rows in the guide: **510**; placed in a condition: **510**
+- Disposition rows in the guide: **504**; placed in a condition: **504**
 - Conditions: **185** in **21** categories
 - Conditions with no rows: 0
-- Rows whose disposition has no ISSUE/DEFER/DENY/CACI/AASI keyword (free-text dispositions, check by hand): 14
+- Rows whose disposition has no ISSUE/DEFER/DENY/CACI/AASI keyword (free-text dispositions, check by hand): 12
 
   - blepharitis-and-conjunctivitis: B
   - alzheimers-disease-or-mild-cognitive-impairment-mci-or-dementia: 
   - bells-palsy: Any additional neurological condition, n
-  - guillain-barre-syndrome: A
-  - neurofibromatosis: A
   - neurofibromatosis: 
   - anxiety-depression-and-related-conditions: A
   - covid-19-infections: Post-COVID Ongoing residual Signs and/or

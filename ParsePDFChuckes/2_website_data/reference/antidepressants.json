@@ -135,15 +135,11 @@
      "Serotonin and norepinephrine reuptake inhibitors (SNRI): • desvenlafaxine (Pristiq) • duloxetine (Cymbalta) • venlafaxine (Effexor)"
     ],
     [
-     "Dopamine/norepinephrine-reuptake",
-     "Selective Serotonin Reuptake Inhibitor/"
-    ],
-    [
-     "inhibitor (NDRI): • buproprion (Wellbutrin) SR/ER formulations ONLY",
-     "5-HT1A Receptor Partial Agonist: • vilazodone (Viibryd)"
+     "Dopamine/norepinephrine-reuptake inhibitor (NDRI): • buproprion (Wellbutrin) SR/ER formulations ONLY",
+     "Selective Serotonin Reuptake Inhibitor/ 5-HT1A Receptor Partial Agonist: • vilazodone (Viibryd)"
     ]
    ],
-   "html": "<table><tbody><tr><td><p>Selective serotonin reuptake inhibitors (SSRI):</p>\n<p>• citalopram (Celexa)</p>\n<p>• escitalopram (Lexapro)</p>\n<p>• fluoxetine (Prozac; Sarafem)</p>\n<p>• sertraline (Zoloft)</p></td><td><p>Serotonin and norepinephrine reuptake inhibitors (SNRI):</p>\n<p>• desvenlafaxine (Pristiq)</p>\n<p>• duloxetine (Cymbalta)</p>\n<p>• venlafaxine (Effexor)</p></td></tr><tr><td><p>Dopamine/norepinephrine-reuptake</p></td><td><p>Selective Serotonin Reuptake Inhibitor/</p></td></tr><tr><td><p>inhibitor (NDRI):</p>\n<p>• buproprion (Wellbutrin) <strong>SR/ER </strong>formulations ONLY</p></td><td><p>5-HT1A Receptor Partial Agonist:</p>\n<p>• vilazodone (Viibryd)</p>\n<p></p></td></tr></tbody></table>"
+   "html": "<table><tbody><tr><td><p>Selective serotonin reuptake inhibitors (SSRI):</p>\n<p>• citalopram (Celexa)</p>\n<p>• escitalopram (Lexapro)</p>\n<p>• fluoxetine (Prozac; Sarafem)</p>\n<p>• sertraline (Zoloft)</p></td><td><p>Serotonin and norepinephrine reuptake inhibitors (SNRI):</p>\n<p>• desvenlafaxine (Pristiq)</p>\n<p>• duloxetine (Cymbalta)</p>\n<p>• venlafaxine (Effexor)</p></td></tr><tr><td><p>Dopamine/norepinephrine-reuptake inhibitor (NDRI):</p>\n<p>• buproprion (Wellbutrin) <strong>SR/ER </strong>formulations ONLY</p></td><td><p>Selective Serotonin Reuptake Inhibitor/ 5-HT1A Receptor Partial Agonist:</p>\n<p>• vilazodone (Viibryd)</p>\n<p></p></td></tr></tbody></table>"
   },
   {
    "type": "table",

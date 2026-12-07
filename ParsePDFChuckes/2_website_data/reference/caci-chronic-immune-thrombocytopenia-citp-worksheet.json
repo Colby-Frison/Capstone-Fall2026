@@ -43,20 +43,8 @@
      "ACCEPTABLE CERTIFICATION"
     ],
     [
-     "The treating physician’s current, detailed Clinical Progress",
+     "The treating physician’s current, detailed Clinical Progress Note verifies: • The condition is CHRONIC ITP* and platelet counts are stable above 50,000/microL; • It has been more than 12 months from diagnosis; • No history of bleeding episodes that required medical attention ever (medication, IVIG, etc.); • No splenectomy required for treatment;",
      "[ ] Yes"
-    ],
-    [
-     "Note verifies: • The condition is CHRONIC ITP* and platelet counts are stable above 50,000/microL; • It has been more than 12 months from diagnosis; • No history of bleeding episodes that required medical",
-     ""
-    ],
-    [
-     "attention ever (medication, IVIG, etc.);",
-     ""
-    ],
-    [
-     "• No splenectomy required for treatment;",
-     ""
     ],
     [
      "• No current use of antiplatelet agents (NSAIDS, ASA, gingko biloba) or anticoagulants; • No increased risk of bleeding (ulcer, high fall risk); and • No treatment changes recommended.",
@@ -75,7 +63,7 @@
      "[ ] Yes"
     ]
    ],
-   "html": "<table><tbody><tr><td><p><strong>AME MUST REVIEW</strong></p></td><td><p><strong>ACCEPTABLE CERTIFICATION</strong></p></td></tr><tr><td><p>The treating physician’s current, detailed Clinical Progress</p></td><td><p>[ ] Yes</p></td></tr><tr><td><p>Note verifies:</p>\n<p>• The condition is CHRONIC ITP* and platelet counts are stable above 50,000/microL;</p>\n<p>• It has been more than 12 months from diagnosis;</p>\n<p>• No history of bleeding episodes that required medical</p></td><td></td></tr><tr><td><p>attention ever (medication, IVIG, etc.);</p></td><td></td></tr><tr><td><p>• No splenectomy required for treatment;</p></td><td></td></tr><tr><td><p>• No current use of antiplatelet agents (NSAIDS, ASA, gingko biloba) or anticoagulants;</p>\n<p>• No increased risk of bleeding (ulcer, high fall risk); and</p>\n<p>• No treatment changes recommended.</p></td><td></td></tr><tr><td><p>Back to full, unrestricted activities.</p></td><td><p>[ ] Yes</p></td></tr><tr><td><p>Current treatment:</p></td><td><p>[ ] None</p></td></tr><tr><td><p>CBC within the last 90 days shows a platelet count of 50,000/microL or higher AND no anemia or leukopenia</p></td><td><p>[ ] Yes</p></td></tr></tbody></table>"
+   "html": "<table><tbody><tr><td><p><strong>AME MUST REVIEW</strong></p></td><td><p><strong>ACCEPTABLE CERTIFICATION</strong></p></td></tr><tr><td><p>The treating physician’s current, detailed Clinical Progress Note verifies:</p>\n<p>• The condition is CHRONIC ITP* and platelet counts are stable above 50,000/microL;</p>\n<p>• It has been more than 12 months from diagnosis;</p>\n<p>• No history of bleeding episodes that required medical attention ever (medication, IVIG, etc.);</p>\n<p>• No splenectomy required for treatment;</p></td><td><p>[ ] Yes</p></td></tr><tr><td><p>• No current use of antiplatelet agents (NSAIDS, ASA, gingko biloba) or anticoagulants;</p>\n<p>• No increased risk of bleeding (ulcer, high fall risk); and</p>\n<p>• No treatment changes recommended.</p></td><td></td></tr><tr><td><p>Back to full, unrestricted activities.</p></td><td><p>[ ] Yes</p></td></tr><tr><td><p>Current treatment:</p></td><td><p>[ ] None</p></td></tr><tr><td><p>CBC within the last 90 days shows a platelet count of 50,000/microL or higher AND no anemia or leukopenia</p></td><td><p>[ ] Yes</p></td></tr></tbody></table>"
   },
   {
    "type": "paragraph",

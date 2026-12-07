@@ -1,0 +1,4 @@
+{
+  "description": "Site condition pages whose FAA AME Guide heading no longer exists. The site shows a removal notice instead of the old guidance. Written by ParsePDFChuckes/1_parser/update_guide.py; do not edit by hand.",
+  "conditions": {}
+}

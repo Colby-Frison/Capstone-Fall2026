@@ -25,23 +25,10 @@
  "rows": [
   {
    "label": "A",
-   "condition": "Single episode,",
-   "condition_html": "<p><strong>A.</strong> Single episode,</p>",
-   "evaluation_data": "If the AME can determine this was a",
-   "evaluation_data_html": "<p>If the AME can determine this was a</p>",
-   "what_to_bring": [],
-   "decisions": [],
-   "disposition": "",
-   "disposition_html": "<p></p>",
-   "pdf_page": 319,
-   "disposition_shared_with_previous_row": false
-  },
-  {
-   "label": null,
-   "condition": "No complications, Fully resolved and recovered with a minimum of six (6) months stability",
-   "condition_html": "<p>No complications, Fully resolved and recovered with a minimum of six</p>\n<p>(6) months stability</p>",
-   "evaluation_data": "single episode, fully resolved with no complications or sequelae: Note: If the episode occurred within the previous 12 months, the AME must review documentation from the treating physician. If six (6) months of stability has not been met, go to Row B.",
-   "evaluation_data_html": "<p>single episode, fully resolved with no complications or sequelae: <strong>Note:</strong> If the episode occurred within the <strong>previous 12 months</strong>, the AME must review documentation from the treating physician. If six (6) months of stability has not been met, go to Row B.</p>",
+   "condition": "Single episode, No complications, Fully resolved and recovered with a minimum of six (6) months stability",
+   "condition_html": "<p><strong>A.</strong> Single episode, No complications, Fully resolved and recovered with a minimum of six</p>\n<p>(6) months stability</p>",
+   "evaluation_data": "If the AME can determine this was a single episode, fully resolved with no complications or sequelae: Note: If the episode occurred within the previous 12 months, the AME must review documentation from the treating physician. If six (6) months of stability has not been met, go to Row B.",
+   "evaluation_data_html": "<p>If the AME can determine this was a single episode, fully resolved with no complications or sequelae: <strong>Note:</strong> If the episode occurred within the <strong>previous 12 months</strong>, the AME must review documentation from the treating physician. If six (6) months of stability has not been met, go to Row B.</p>",
    "what_to_bring": [],
    "decisions": [
     "issue"

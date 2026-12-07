@@ -1,0 +1,4 @@
+{
+  "description": "Old condition id -> new condition id. A visitor opening ?condition=<old id> is sent to the new id. Edited by hand when an AME Guide update removes or renames a condition page (see Documentation/Updating_the_AME_Guide.md). The source must not be a page that is still in the guide (a page in removed_conditions.json may redirect; the redirect wins over its removal notice); the target must exist.",
+  "redirects": {}
+}
