@@ -157,6 +157,16 @@ python -m pytest
 
 Normalized JSON for the website lives in [`src/data/guidance/`](src/data/guidance/). PDF source artifacts remain local (gitignored) under [`Documentation/Resources/`](Documentation/Resources/). See [AME Parser documentation](Documentation/AME_Parser.md).
 
+### Monthly FAA AME Guide update
+
+Upload the new guide PDF to [`guide-updates/`](guide-updates/) on a new branch on GitHub (or run the **Update AME Guide** workflow from the Actions tab). A pull request with a change summary opens for review; merging it updates the site. Locally:
+
+```powershell
+python src/scripts/capstone.py update-guide path/to/new_ame_guide.pdf
+```
+
+Step-by-step guide for maintainers (no coding needed): [Updating the AME Guide](Documentation/Updating_the_AME_Guide.md).
+
 ### Web app (direct)
 
 ```powershell
@@ -211,6 +221,7 @@ python run_all_tests.py
 - [Project context & requirements](Documentation/Resources/Project_Context_and_Requirements.md)
 - [Ticket 2 artifact](Assignments/Ticket_2/src/Ticket2_Artifact.md)
 - [AME Parser](Documentation/AME_Parser.md)
+- [Updating the AME Guide](Documentation/Updating_the_AME_Guide.md)
 - [NIH Integration](Documentation/NIH_Integration.md)
 - [FAA data structure proposal](Documentation/FAA_Data_Structure_Proposal.md) (Issue #39)
 

@@ -44,6 +44,7 @@ Validation (every run)
 import argparse
 import collections
 import csv
+import hashlib
 import json
 import multiprocessing as mp
 import os
@@ -234,16 +235,36 @@ def merge_chunks(results, chunks):
 # ==========================================================================
 # 4. Validation against the original PDF
 # ==========================================================================
+def pdf_sha256(pdf_path):
+    h = hashlib.sha256()
+    with open(pdf_path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
 def source_pages(pdf_path, cache_dir):
-    """Text of every page, read independently of the parser."""
-    # REVIEW (bug): this cache is keyed only by the output folder, not by the PDF.
-    # run_all.sh reuses "output/" by default, so for the monthly FAA update the new
-    # guide gets validated against the OLD guide's page text and the
-    # missing/duplicated percentages are meaningless. Store the PDF's size + mtime
-    # (or a hash) in the cache and ignore it when they don't match.
+    """Text of every page, read independently of the parser.
+
+    Cached in cache_dir/_source_pages.json together with the PDF's SHA-256, so a
+    new guide written to the same output folder is never validated against the
+    previous guide's text. A cache for a different PDF (or in the old, unkeyed
+    format) is ignored and rebuilt."""
     cache = os.path.join(cache_dir, "_source_pages.json")
+    digest = pdf_sha256(pdf_path)
     if os.path.exists(cache):
-        return json.load(open(cache))
+        with open(cache, encoding="utf-8") as f:
+            cached = json.load(f)
+        if isinstance(cached, dict) and cached.get("pdf_sha256") == digest:
+            return cached["pages"]
+    pages = _read_pages(pdf_path)
+    os.makedirs(cache_dir, exist_ok=True)
+    with open(cache, "w", encoding="utf-8") as f:
+        json.dump({"pdf_sha256": digest, "pages": pages}, f)
+    return pages
+
+
+def _read_pages(pdf_path):
     if shutil.which("pdftotext"):
         out = subprocess.run(["pdftotext", "-enc", "UTF-8", pdf_path, "-"],
                              capture_output=True, text=True, check=True).stdout
@@ -252,8 +273,6 @@ def source_pages(pdf_path, cache_dir):
         import pdfplumber
         with pdfplumber.open(pdf_path) as pdf:
             pages = [(p.extract_text() or "") for p in pdf.pages]
-    os.makedirs(cache_dir, exist_ok=True)
-    json.dump(pages, open(cache, "w"))
     return pages
 
 

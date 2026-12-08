@@ -110,7 +110,22 @@ office testing, medications, CACI and AASI lists, disease protocols, HIMS, gloss
 
 ## Keeping it current
 
-The FAA updates the guide on the last Wednesday of most months. Re-run
-`1_parser/run_all.sh new_guide.pdf` – ids stay the same as long as the FAA keeps
-the headings, so existing URLs keep working. Check `validation_report.md` after
-each run.
+The FAA updates the guide on the last Wednesday of most months. Don't run
+`1_parser/run_all.sh` by hand for this: upload the new PDF to `guide-updates/` on a new branch on
+GitHub, or run `python src/scripts/capstone.py update-guide new_guide.pdf`
+locally. Either way `1_parser/update_guide.py` checks that the PDF is the AME
+Guide and newer than `meta.json`'s `guide_version`, runs `run_all.sh` in a fresh
+folder and writes `6_docs/guide_update_summary.md` (the pull request description).
+See [Updating the AME Guide](../../Documentation/Updating_the_AME_Guide.md).
+
+Ids are slugs of the FAA headings, so they stay the same as long as the FAA keeps
+the headings. A renamed heading gets a new id. The summary lists it as "likely
+renamed" and also lists any site condition ids that disappeared (those break
+`?condition=<id>` links; old ids can be sent to a new one with
+`src/data/guidance/condition_redirects.json`). Ids are never remapped
+automatically. The summary also flags a broken parse: validation issues,
+`disposition_rows_placed != disposition_rows_in_guide`, a large drop in
+conditions or disposition rows, a heading that looks like a fragment, a
+condition whose row count changes by more than 50%, or new rows without a
+recognised decision.
+`validation_report.md` lists free-text dispositions to check by hand.

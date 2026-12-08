@@ -41,23 +41,8 @@
    "label": "B",
    "condition": "Current symptoms",
    "condition_html": "<p><strong>B. </strong> Current symptoms</p>",
-   "evaluation_data": "The AME should not issue if there are current",
-   "evaluation_data_html": "<p>The AME should not issue if there are current</p>",
-   "what_to_bring": [],
-   "decisions": [
-    "issue"
-   ],
-   "disposition": "ISSUE Annotate this information in Block 60.",
-   "disposition_html": "<p></p>\n<p><strong>ISSUE</strong></p>\n<p><strong>Annotate</strong> this information in Block 60.</p>",
-   "pdf_page": 75,
-   "disposition_shared_with_previous_row": true
-  },
-  {
-   "label": null,
-   "condition": "",
-   "condition_html": "<p></p>",
-   "evaluation_data": "symptoms. Both the condition and medication to treat are of aeromedical concern. Once resolved, go to Row A. If recurrent symptoms, go to Row C.",
-   "evaluation_data_html": "<p>symptoms. Both the <strong>condition and medication </strong>to treat are of aeromedical concern. Once resolved, go to Row A. If recurrent symptoms, go to Row C.</p>",
+   "evaluation_data": "The AME should not issue if there are current symptoms. Both the condition and medication to treat are of aeromedical concern. Once resolved, go to Row A. If recurrent symptoms, go to Row C.",
+   "evaluation_data_html": "<p>The AME should not issue if there are current symptoms. Both the <strong>condition and medication </strong>to treat are of aeromedical concern. Once resolved, go to Row A. If recurrent symptoms, go to Row C.</p>",
    "what_to_bring": [],
    "decisions": [
     "defer"

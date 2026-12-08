@@ -5,21 +5,21 @@
  "size": 50,
  "chunks": 21,
  "avg_pages": 44.4,
- "parse_seconds": 37.1,
- "total_seconds": 37.5,
+ "parse_seconds": 24.6,
+ "total_seconds": 25.0,
  "sections": 240,
  "tables": 438,
- "table_rows": 2429,
- "disposition_rows": 485,
+ "table_rows": 2408,
+ "disposition_rows": 479,
  "repairs": {
   "table re-joined": 4
  },
  "validation": {
-  "words_checked": 221860,
-  "missing_words": 684,
-  "missing_pct": 0.308,
-  "duplicated_words": 3594,
-  "duplicated_pct": 1.62,
+  "words_checked": 222150,
+  "missing_words": 519,
+  "missing_pct": 0.234,
+  "duplicated_words": 3109,
+  "duplicated_pct": 1.4,
   "pages_flagged": [
    {
     "page": 10,
@@ -91,7 +91,7 @@
    {
     "page": 42,
     "missing": 26,
-    "words": 381,
+    "words": 382,
     "examples": [
      "60",
      "a",
@@ -184,6 +184,21 @@
     ]
    },
    {
+    "page": 452,
+    "missing": 10,
+    "words": 325,
+    "examples": [
+     "am",
+     "es",
+     "h",
+     "istory",
+     "itted",
+     "nce",
+     "ote",
+     "subm"
+    ]
+   },
+   {
     "page": 496,
     "missing": 8,
     "words": 255,
@@ -205,11 +220,15 @@
     ]
    },
    {
-    "page": 817,
-    "missing": 8,
-    "words": 176,
+    "page": 651,
+    "missing": 5,
+    "words": 152,
     "examples": [
-     "attentiondeficit"
+     "651",
+     "allowedwith",
+     "mlintide",
+     "pra",
+     "symlin"
     ]
    }
   ]

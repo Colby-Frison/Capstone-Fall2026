@@ -15,6 +15,7 @@ API_DIR = ROOT / "src" / "apps" / "api"
 API_SERVER = API_DIR / "src" / "server.mjs"
 GUIDANCE_DIR = ROOT / "src" / "data" / "guidance"
 RESOURCES = ROOT / "Documentation" / "Resources"
+UPDATE_GUIDE = ROOT / "ParsePDFChuckes" / "1_parser" / "update_guide.py"
 
 
 class SectionError(RuntimeError):
@@ -82,11 +83,13 @@ def test_content() -> None:
             "exec",
             "vitest",
             "run",
+            "src/condition.redirects.test.ts",
             "src/content.adapter.test.ts",
             "src/forms.test.ts",
             "src/freq.conditions.test.ts",
             "src/nih.match.test.ts",
             "src/nih.map.test.ts",
+            "src/parsed.conditions.test.ts",
             "src/search.score.test.ts",
         ],
         cwd=WEB_DIR,
@@ -241,6 +244,34 @@ def cmd_parse(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_update_guide(args: argparse.Namespace) -> int:
+    """Check a new FAA AME Guide PDF, re-run the parser pipeline and run the tests.
+
+    Same steps as .github/workflows/update-ame-guide.yml, without the pull request.
+    """
+    banner("Updating the AME Guide")
+    if not args.check_only:
+        ensure_web_deps()  # run_all.sh step 3 runs the merge script with vite-node
+    cmd = [sys.executable, str(UPDATE_GUIDE), args.pdf]
+    if args.check_only:
+        cmd.append("--check-only")
+    if args.allow_same_version:
+        cmd.append("--allow-same-version")
+    print(f"$ {' '.join(cmd)}", flush=True)
+    code = subprocess.call(cmd, cwd=str(ROOT))
+    if code not in (0, 1) or args.check_only:
+        return code  # rejected, not newer or the pipeline failed: nothing to test
+    summary = ROOT / "ParsePDFChuckes" / "6_docs" / "guide_update_summary.md"
+    if args.skip_tests:
+        print(f"Tests skipped. Review {summary.relative_to(ROOT)} before committing.")
+        return code
+    tests = cmd_test(argparse.Namespace(section="all", fail_fast=False))
+    print(f"\nReview {summary.relative_to(ROOT)} and `git diff` before committing.")
+    if code:
+        print("The parse looks broken (see 'Needs attention' in the summary).", file=sys.stderr)
+    return code or tests
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="capstone",
@@ -307,6 +338,24 @@ def build_parser() -> argparse.ArgumentParser:
     parse.add_argument("--output", help="Optional output JSON path")
     parse.add_argument("--pages", help="Optional inclusive page range N-M")
     parse.set_defaults(func=cmd_parse)
+
+    update = sub.add_parser(
+        "update-guide",
+        help="Check a new FAA AME Guide PDF, re-parse it into the site data and run the tests",
+    )
+    update.add_argument("pdf", help="Path to the new AME Guide PDF")
+    update.add_argument(
+        "--check-only",
+        action="store_true",
+        help="Only check that the file is the AME Guide and newer than the current one",
+    )
+    update.add_argument(
+        "--allow-same-version",
+        action="store_true",
+        help="Accept the same version as the current guide (re-run check; expect no changes)",
+    )
+    update.add_argument("--skip-tests", action="store_true", help="Do not run the test suite afterwards")
+    update.set_defaults(func=cmd_update_guide)
 
     return parser
 

@@ -2,17 +2,17 @@
  "source": "FAA Guide for Aviation Medical Examiners",
  "source_url": "https://www.faa.gov/ame_guide",
  "guide_version": "08/26/2026",
- "generated": "2026-11-10",
+ "generated": "2026-12-07",
  "counts": {
   "conditions": 185,
   "categories": 21,
-  "disposition_rows": 510,
+  "disposition_rows": 504,
   "reference_pages": 195
  },
  "validation": {
-  "disposition_rows_in_guide": 510,
-  "disposition_rows_placed": 510,
-  "rows_without_recognised_decision": 14,
+  "disposition_rows_in_guide": 504,
+  "disposition_rows_placed": 504,
+  "rows_without_recognised_decision": 12,
   "issues": []
  }
 }

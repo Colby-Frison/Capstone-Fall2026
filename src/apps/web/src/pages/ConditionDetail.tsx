@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getConditionById } from '../data/conditions';
+import { getConditionById, getRemovedNotice } from '../data/conditions';
 import { getMedicationById } from '../data/medications';
 import type { SubCondition } from '../data/types';
 import DispositionBadge, { DispositionBlock } from '../components/DispositionBadge';
@@ -37,6 +37,38 @@ export default function ConditionDetail({ conditionId, onNavigate }: Props) {
       <div style={{ padding: 48, textAlign: 'center' }}>
         <p style={{ fontFamily: "'Inter', sans-serif", color: '#6b7a99' }}>Condition not found.</p>
         <button onClick={() => onNavigate('conditions')} style={{ marginTop: 16, padding: '8px 20px', borderRadius: 6, border: '1px solid #1b2d4f', background: '#1b2d4f', color: '#fff', cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", fontWeight: 600 }}>
+          Browse conditions
+        </button>
+      </div>
+    );
+  }
+
+  const removed = getRemovedNotice(condition.id);
+  if (removed) {
+    return (
+      <div style={{ maxWidth: 720, margin: '0 auto', padding: '48px 24px' }}>
+        <h1 style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 28, color: '#1b2d4f', margin: '0 0 16px' }}>
+          {condition.name}
+        </h1>
+        <div
+          role="status"
+          style={{ border: '1px solid #e0b252', background: '#fff8e6', borderRadius: 8, padding: '16px 20px', fontFamily: "'Inter', sans-serif", color: '#4a3b12', lineHeight: 1.6 }}
+        >
+          <p style={{ margin: 0, fontWeight: 600 }}>
+            This section was removed from the FAA guide on {removed.removedInGuide}.
+          </p>
+          <p style={{ margin: '8px 0 0' }}>
+            The FAA Guide for Aviation Medical Examiners no longer has a section for this condition, so its
+            previous guidance is not shown here.
+            {removed.lastInGuide ? ` It was last included in the ${removed.lastInGuide} version of the guide.` : ''}{' '}
+            Search for the condition again, or check the current guide at{' '}
+            <a href="https://www.faa.gov/ame_guide" target="_blank" rel="noopener noreferrer" style={{ color: '#1b2d4f' }}>
+              faa.gov/ame_guide
+            </a>
+            .
+          </p>
+        </div>
+        <button onClick={() => onNavigate('conditions')} style={{ marginTop: 24, padding: '8px 20px', borderRadius: 6, border: '1px solid #1b2d4f', background: '#1b2d4f', color: '#fff', cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", fontWeight: 600 }}>
           Browse conditions
         </button>
       </div>

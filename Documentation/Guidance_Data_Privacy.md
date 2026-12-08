@@ -38,6 +38,16 @@ Children:
 
 Integration pytest skips when PDFs are missing — place the files locally; there is no `fetch-guidance` script on `main`.
 
+## Exception: the AME Guide used by the update pipeline
+
+The FAA AME Guide is a public document (<https://www.faa.gov/ame_guide>). The
+monthly update pipeline keeps the current copy in git at
+`ParsePDFChuckes/1_parser/ame_guide.pdf`, so that each
+update can be reviewed and rolled back. A guide uploaded to `guide-updates/` is
+moved there by the update pull request, which also deletes the uploaded copy.
+The rule above still applies to `Documentation/Resources/` and to
+`OneGuide_Neurology.pdf`. See [Updating the AME Guide](Updating_the_AME_Guide.md).
+
 ## After the #50 history rewrite
 
 If your local clone predates the filter-repo / public flip:

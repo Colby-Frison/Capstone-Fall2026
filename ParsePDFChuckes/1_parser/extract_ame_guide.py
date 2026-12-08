@@ -49,6 +49,8 @@ BLOCK_TYPES = {"P", "L", "Table", "Figure", "BlockQuote", "Caption", "Sect", "Di
                "H", "H1", "H2", "H3", "H4", "H5", "H6", "TOC"}
 BULLETS = set("o•●○◦▪■□–-·")
 DISPO_HEADER = ("DISEASE/CONDITION", "EVALUATION DATA", "DISPOSITION")
+# the 11/18/2026 guide also uses "CONDITION" (Drug Use - Past or Present), without header tags
+DISPO_HEADERS = {DISPO_HEADER, ("CONDITION", "EVALUATION DATA", "DISPOSITION")}
 ENUM_RE = re.compile(r"^\s*(?:[•●○◦▪■]|-\s|\(?[0-9]{1,2}[.)]\s?|\(?[a-zA-Z][.)]\s|[ivx]{1,4}\.\s)")
 
 
@@ -641,10 +643,18 @@ def fallback_blocks(page, page_idx, loose, tagged, links, img_dir):
         cols = sorted([c[0] for c in first.cells if c]) if first else [x0]
         cols = cols + [x1]
         width = x1 - x0
+        # rules of tables nested inside a cell are not row borders of this table
+        # (the 11/18/2026 guide nests one per cell, which split every line into a row)
+        nested = [b for b in boxes if b != t.bbox and x0 - 1 <= b[0] and b[2] <= x1 + 1
+                  and top - 1 <= b[1] and b[3] <= bot + 1]
+
+        def in_nested(e):
+            return any(b[0] - 1 <= e["x0"] and e["x1"] <= b[2] + 1 and b[1] + 2 < e["top"] < b[3] - 2
+                       for b in nested)
         cover = defaultdict(list)
         ys = []
         for e in sorted(page.horizontal_edges, key=lambda e: e["top"]):
-            if top - 2 <= e["top"] <= bot + 2 and e["x1"] > x0 and e["x0"] < x1:
+            if top - 2 <= e["top"] <= bot + 2 and e["x1"] > x0 and e["x0"] < x1 and not in_nested(e):
                 if not ys or e["top"] - ys[-1] > 2.5:
                     ys.append(e["top"])
                 cover[round(ys[-1], 1)].append((max(x0, e["x0"]), min(x1, e["x1"])))
@@ -660,6 +670,9 @@ def fallback_blocks(page, page_idx, loose, tagged, links, img_dir):
             if cur: tot += cur[1] - cur[0]
             if tot >= width * 0.85:
                 hs.add(float(y))
+        if nested:   # nested borders can still line up across the cells: keep pdfplumber's outer rows
+            row_ys = [y for r in t.rows for y in (r.bbox[1], r.bbox[3])]
+            hs = {y for y in hs if any(abs(y - r) <= 2 for r in row_ys)} | {round(top, 1), round(bot, 1)}
         hs = sorted(hs)
         bands = []
         for y in hs:
@@ -682,7 +695,7 @@ def fallback_blocks(page, page_idx, loose, tagged, links, img_dir):
             if any(c["text"] for c in row):
                 rows.append(row)
         for r in rows:   # header rows (incl. repeated ones) -> th
-            if tuple(c["text"].upper() for c in r) == DISPO_HEADER:
+            if tuple(c["text"].upper() for c in r) in DISPO_HEADERS:
                 for c in r:
                     c["th"] = True
         rows = normalize_table(rows)["rows"] if rows and is_header_row(rows[0]) else rows
@@ -782,11 +795,26 @@ def normalize_table(rows):
         else:
             out.append(r)
         after_hdr = False
+    # a disposition row cut by a page break without a repeated header: the second part
+    # starts mid-sentence (lowercase) and has no disposition of its own
+    if htexts and htexts[-1].upper() == "DISPOSITION":
+        merged = []
+        for r in out:
+            last = merged[-1] if merged else None
+            if (last is not None and last is not out[0] and len(r) == len(last)
+                    and r[0]["text"][:1].islower() and not r[-1]["text"]):
+                for j, c in enumerate(r):
+                    if c["text"]:
+                        last[j]["html"] = (last[j]["html"] + "\n" + c["html"]).strip()
+                        last[j]["text"] = clean(last[j]["text"] + " " + c["text"])
+            else:
+                merged.append(r)
+        out = merged
     return {"rows": out}
 
 
 def is_header_row(row):
-    return all(c["th"] for c in row) or tuple(c["text"].upper() for c in row) == DISPO_HEADER
+    return all(c["th"] for c in row) or tuple(c["text"].upper() for c in row) in DISPO_HEADERS
 
 
 def span(c):
@@ -1003,18 +1031,24 @@ def assemble(ctx, merged):
     ordered = ([front] if front["blocks"] else []) + [secs[k] for k in sorted(secs)]
 
     # bookmarks split in two (e.g. "Protocol for History of Human" + "Immunodeficiency
-    # Virus (HIV) Related Conditions") -> join the title into the next section
+    # Virus (HIV) Related Conditions") -> join the title into the next section.
+    # The 11/18/2026 guide has one bookmark per heading line ("LENS IMPLANT",
+    # "Crystalline Lens Replacement ...", "(Use for VISION surgery ...", "or cataract
+    # surgery ...)"): a section whose body only repeats its title joins as well.
     for idx, s in enumerate(ordered[:-1]):
         nxt = ordered[idx + 1]
         has_children = any(o.get("parent") == s["id"] for o in ordered)
-        body_len = sum(len(b.get("text") or "") for b in s["blocks"] if b["kind"] == "html")
-        if (body_len < 120 and not any(b["kind"] == "table" for b in s["blocks"])
+        html = [clean(b.get("text") or "").lower() for b in s["blocks"] if b["kind"] == "html"]
+        body_len = sum(len(t) for t in html)
+        heading_only = bool(html) and all(t and t in clean(s["title"]).lower() for t in html)
+        if ((body_len < 120 or heading_only) and not any(b["kind"] == "table" for b in s["blocks"])
                 and not has_children and nxt["page"] == s["page"]
                 and abs(nxt["top"] - s["top"]) < 45 and nxt["level"] == s["level"]):
             sep = " / " if nxt["title"].upper().startswith("ITEM") else " "
             nxt["title"] = clean(s["title"] + sep + nxt["title"])
             nxt["blocks"] = s["blocks"] + nxt["blocks"]
             nxt["pages"] |= s["pages"]
+            nxt["joined"] = True
             for o in ordered:                      # re-parent (none expected)
                 if o.get("parent") == s["id"]:
                     o["parent"] = nxt["id"]
@@ -1032,6 +1066,11 @@ def assemble(ctx, merged):
     for s in ordered:
         body_h, body_t, tables, blocks = [], [], [], []
         tnorm = clean(s["title"]).lower()
+        # a joined heading above a disposition table stays in the body: build_site_data.py
+        # splits it into name + subtitle there, which keeps the condition id stable
+        keep_heading = s.get("joined") and any(
+            b["kind"] == "table" and tuple(c["text"].upper() for c in b["table"]["rows"][0]) in DISPO_HEADERS
+            for b in s["blocks"])
         for b in s["blocks"]:
             if b["kind"] == "table":
                 t = b["table"]
@@ -1043,7 +1082,7 @@ def assemble(ctx, merged):
                 blocks.append({"type": "table", "page": b["pos"][0] + 1, "table_index": len(tables) - 1})
             else:
                 bt = clean(b["text"]).lower()
-                if not body_h and len(bt) > 3 and bt in tnorm and \
+                if not body_h and not keep_heading and len(bt) > 3 and bt in tnorm and \
                         (b["html"].startswith("<h") or len(bt) < 120):
                     continue  # heading/line that only repeats the section title
                 body_h.append(b["html"]); body_t.append(b["text"])
@@ -1126,7 +1165,7 @@ def write_outputs(sections, out_dir, report):
                     cols = ([c["text"] for c in r] + [""] * 5)[:5]
                     w.writerow([s["slug"], s["title"], ti, ri, *cols, " | ".join(t["header"] or [])])
                 hdr = tuple((h or "").upper() for h in (t["header"] or []))
-                if hdr == DISPO_HEADER:
+                if hdr in DISPO_HEADERS:
                     for r in t["rows"]:
                         if len(r) == 3:
                             dw.writerow([s["slug"], s["title"], *[c["text"] for c in r], *[c["html"] for c in r]])
