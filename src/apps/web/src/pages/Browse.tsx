@@ -6,10 +6,13 @@ type Page = 'home' | 'search' | 'conditions' | 'condition-detail' | 'medication-
 
 interface Props {
   onNavigate: (page: Page, id?: string) => void;
+  initialCategory?: string;
 }
 
-export default function Browse({ onNavigate }: Props) {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+export default function Browse({ onNavigate, initialCategory }: Props) {
+  const [selectedCategory, setSelectedCategory] = useState<string>(
+    initialCategory && categories.includes(initialCategory) ? initialCategory : 'All'
+  );
   const [browseQuery, setBrowseQuery] = useState('');
 
   const allCategories = ['All', "Most Frequent", ...categories];

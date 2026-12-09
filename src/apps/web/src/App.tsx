@@ -26,6 +26,7 @@ interface NavState {
   page: Page;
   id?: string;
   query?: string;
+  category?: string;
 }
 
 /**
@@ -84,7 +85,9 @@ export default function App() {
         ? { page: 'search', query: idOrQuery ?? '' }
         : page === 'condition-detail' || page === 'medication-detail'
           ? { page, id: idOrQuery }
-          : { page };
+          : page === 'conditions'
+            ? { page, category: idOrQuery }
+            : { page };
     setNav(next);
     writeNavToLocation(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -124,7 +127,7 @@ export default function App() {
             {nav.page === 'medication-detail' && nav.id && (
               <MedicationDetail medicationId={nav.id} onNavigate={navigate} />
             )}
-            {nav.page === 'conditions' && <Browse onNavigate={navigate} />}
+            {nav.page === 'conditions' && ( <Browse key={nav.category ?? 'all'} initialCategory={nav.category} onNavigate={navigate} /> )}
             {nav.page === 'forms' && <Forms onNavigate={navigate} />}
             {nav.page === 'how-it-works' && <HowItWorks onNavigate={navigate} />}
             {nav.page === 'about' && <About onNavigate={navigate} />}
